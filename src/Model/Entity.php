@@ -2211,7 +2211,9 @@ abstract class Entity extends Import
         bool $addAdminValue,
         bool $addEmptyAdminValue
     ): bool {
-        $updates = $this->importHelper->createAttributeUpdates(
+        $this->importHelper->addAttributeTableData(
+            $this->singleAttributeTableData,
+            $this->eavAttributeTableData,
             $entityTypeCode,
             $this->getIgnoreAttributes(),
             $this->getSpecialAttributes(),
@@ -2224,21 +2226,6 @@ abstract class Entity extends Import
             $addAdminValue,
             $addEmptyAdminValue
         );
-
-        foreach ($updates as $update) {
-            $table = $update['table'];
-            $tableData = $update['data'];
-
-            if ($table === null) {
-                throw new RuntimeException(sprintf('Found no table for the values of attribute: %s', $attributeCode));
-            }
-
-            if ($update['type'] === 'single') {
-                $this->addSingleAttributeTableData($table, $attributeCode, $tableData);
-            } else {
-                $this->addEavAttributeTableData($table, $tableData);
-            }
-        }
 
         return true;
     }

@@ -168,9 +168,6 @@ class EntityTest extends TestCase
 
         $importHelper = $this->createStub(Data::class);
         $importHelper->method('prepareValueForSave')->willReturnArgument(1);
-        $importHelper->method('createAttributeUpdates')->willReturn(
-            [['type' => 'eav', 'table' => 'catalog_product_entity_varchar', 'data' => ['value' => 'new']]]
-        );
         $this->importHelper = $importHelper;
 
         $entity = $this->createEntity();

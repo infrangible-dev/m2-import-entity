@@ -2,7 +2,7 @@
     "name": "infrangible/m2-import-entity",
     "description": "Technical groundwork for imports of Magento records such as products or categories, including attributes, option values and related data.",
     "type": "magento2-module",
-    "version": "2.0.1",
+    "version": "2.0.2",
     "license": "MIT",
     "keywords": [
         "Magento",
@@ -25,7 +25,7 @@
         "fewedev/base": "~2.4.3",
         "infrangible/m2-core": "~5.0.5",
         "infrangible/m2-foundation": "~3.0.1",
-        "infrangible/m2-import": "~2.0.0",
+        "infrangible/m2-import": "~2.1.0",
         "magento/framework": "~103.0.6",
         "magento/module-eav": "~102.1.0",
         "magento/module-import-export": "~101.0.0",

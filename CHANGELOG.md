@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.0.2
+
+### Changed
+
+- Collects the attribute values with `Infrangible\Import\Helper\Data::addAttributeTableData()`, which the helpers of
+  the imports of entities use as well. Requires `infrangible/m2-import` 2.1.
+
 ## 2.0.1
 
 ### Changed
