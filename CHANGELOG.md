@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.0.3
+
+### Fixed
+
+- An element of a store view that creates an entity saved its optional values of the store view scope (for example
+  the URL key or the description of a product) as empty default values, so they were lost; a created entity now gets
+  them as default values.
+- Elements of unknown stores are rejected with the reason "Unknown store with id: …" instead of Magento's message.
+
 ## 2.0.2
 
 ### Changed

@@ -680,8 +680,11 @@ abstract class Entity extends Import
 
             try {
                 $this->storeHelper->getStore($storeId);
-            } catch (Exception $exception) {
-                $this->addTransformedInvalidElementReason($elementNumber, $exception->getMessage());
+            } catch (Exception) {
+                $this->addTransformedInvalidElementReason(
+                    $elementNumber,
+                    sprintf('Unknown store with id: %d', $storeId)
+                );
 
                 $transformedValidationResult = false;
 
@@ -1989,7 +1992,9 @@ abstract class Entity extends Import
 
         $isScopeGlobal = $attribute !== null && $this->isAttributeScopeGlobal($attribute);
         $hasCurrentAdminValue = ($currentAdminAttributeValues[$attributeCode] ?? null) !== null;
-        $addEmptyAdminValue = $targetStoreId !== Store::DEFAULT_STORE_ID
+        // a created entity only gets the admin value, which therefore must not be empty
+        $addEmptyAdminValue = ! $isCreatedEntity
+            && $targetStoreId !== Store::DEFAULT_STORE_ID
             && ($attribute === null || (! $this->isRequired($attribute) && ! $isScopeGlobal));
 
         if (array_key_exists($attributeCode, $currentAttributeValues)) {

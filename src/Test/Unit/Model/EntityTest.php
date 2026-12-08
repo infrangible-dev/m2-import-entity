@@ -179,4 +179,42 @@ class EntityTest extends TestCase
             $entity->prepareAttribute('catalog_product', 5, 1, 'name', 'new', ['name' => 'old'], [], false)
         );
     }
+
+    /**
+     * @throws Exception
+     */
+    public function testCreatedEntityInStoreGetsTheValueAsAdminValue(): void
+    {
+        $attribute = $this->createStub(EavAttribute::class);
+        $attribute->method('usesSource')->willReturn(false);
+
+        $attributeHelper = $this->createStub(Attribute::class);
+        $attributeHelper->method('getAttribute')->willReturn($attribute);
+        $this->attributeHelper = $attributeHelper;
+
+        $importHelper = $this->createMock(Data::class);
+        $importHelper->method('prepareValueForSave')->willReturnArgument(1);
+        $importHelper->expects($this->once())
+            ->method('addAttributeTableData')
+            ->with(
+                $this->anything(),
+                $this->anything(),
+                'catalog_product',
+                $this->anything(),
+                $this->anything(),
+                $this->anything(),
+                5,
+                3,
+                'url_key',
+                'key',
+                false,
+                true,
+                false
+            );
+        $this->importHelper = $importHelper;
+
+        $this->assertTrue(
+            $this->createEntity()->prepareAttribute('catalog_product', 5, 3, 'url_key', 'key', [], [], true)
+        );
+    }
 }

@@ -19,7 +19,8 @@ On top of the steps of `Infrangible\Import\Model\Import`, `Model\Entity`:
    in a transaction,
 5. records the changed entities (`getImportedEntities()`).
 
-Unchanged values are not written; an element without changed values is marked as unchanged. `setUpdateAdminStore()`
+Unchanged values are not written; an element without changed values is marked as unchanged. An entity created by an
+element of a store view gets the values of the element as default values (admin store). `setUpdateAdminStore()`
 also saves the values of existing entities in the admin store; `addCreateDateAttributeCode()` and
 `addUpdateDateAttributeCode()` set date attributes of created or changed entities.
 
