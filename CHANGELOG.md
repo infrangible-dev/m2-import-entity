@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.4
+
+### Changed
+
+- `Model\Entity::transformData()` comes from the trait `Traits\TransformElements` of Import 2.1.1, unchanged.
+
 ## 2.0.3
 
 ### Fixed

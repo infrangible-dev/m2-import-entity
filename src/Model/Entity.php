@@ -22,6 +22,7 @@ use Infrangible\Core\Helper\Instances;
 use Infrangible\Core\Helper\Stores;
 use Infrangible\Import\Helper\Data;
 use Infrangible\Import\Model\Import;
+use Infrangible\Import\Traits\TransformElements;
 use Infrangible\Import\Model\Related;
 use Magento\Eav\Model\Entity\Attribute as EavAttribute;
 use Magento\Eav\Model\Entity\Collection\AbstractCollection;
@@ -40,6 +41,8 @@ use UnexpectedValueException;
  */
 abstract class Entity extends Import
 {
+    use TransformElements;
+
     /** @var array<int, int> store IDs by transformed element number */
     private array $storeIds = [];
 
@@ -525,40 +528,6 @@ abstract class Entity extends Import
      * @phpstan-return array<int|string, mixed>
      */
     abstract protected function findSourceDataEntityIds(array $sourceElementKeys): array;
-
-    /**
-     * Transforms every source element into a transformed element.
-     *
-     * A source element that cannot be transformed becomes invalid with the message of the exception.
-     *
-     * @param array $sourceData
-     * @phpstan-param array<int|string, mixed> $sourceData
-     *
-     * @return array
-     * @phpstan-return array<int, array<string, mixed>>
-     */
-    protected function transformData(array $sourceData): array
-    {
-        $transformedData = [];
-
-        foreach ($sourceData as $sourceElementNumber => $sourceElement) {
-            $sourceElementNumber = $this->variables->intValue($sourceElementNumber);
-            $transformedElementNumber = count($transformedData);
-
-            try {
-                $transformedData[$transformedElementNumber] = $this->transformElement(
-                    $sourceElementNumber,
-                    is_array($sourceElement) ? $sourceElement : []
-                );
-
-                $this->addSourceTransformedRelation($sourceElementNumber, $transformedElementNumber);
-            } catch (Exception $exception) {
-                $this->addSourceInvalidElementReason($sourceElementNumber, $exception->getMessage());
-            }
-        }
-
-        return $transformedData;
-    }
 
     /**
      * Returns the transformed element of the source element, with attribute codes as keys.
